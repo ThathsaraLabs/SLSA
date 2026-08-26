@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="32" height="20" class="rounded-sm shadow-sm inline-block align-middle">
+  <rect width="900" height="600" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="10"/>
+  <!-- Taegeuk Circle (Red top, Blue bottom) -->
+  <g transform="translate(450, 300) rotate(-33.69)">
+    <path d="M -150,0 A 150,150 0 0,1 150,0 A 75,75 0 0,1 0,0 A 75,75 0 0,0 -150,0 Z" fill="#CD2E3A"/>
+    <path d="M 150,0 A 150,150 0 0,1 -150,0 A 75,75 0 0,1 0,0 A 75,75 0 0,0 150,0 Z" fill="#0047A0"/>
+  </g>
+  <!-- Trigrams -->
+  <g fill="#000000">
+    <!-- Top-Left: Geon (3 solid bars) -->
+    <g transform="translate(225, 150) rotate(-33.69)">
+      <rect x="-75" y="-35" width="150" height="16"/>
+      <rect x="-75" y="-8" width="150" height="16"/>
+      <rect x="-75" y="19" width="150" height="16"/>
+    </g>
+    <!-- Bottom-Right: Gon (3 broken bars) -->
+    <g transform="translate(675, 450) rotate(-33.69)">
+      <rect x="-75" y="-35" width="67" height="16"/>
+      <rect x="8" y="-35" width="67" height="16"/>
+      <rect x="-75" y="-8" width="67" height="16"/>
+      <rect x="8" y="-8" width="67" height="16"/>
+      <rect x="-75" y="19" width="67" height="16"/>
+      <rect x="8" y="19" width="67" height="16"/>
+    </g>
+    <!-- Top-Right: Gam (1 solid middle, 2 broken) -->
+    <g transform="translate(675, 150) rotate(33.69)">
+      <rect x="-75" y="-35" width="67" height="16"/>
+      <rect x="8" y="-35" width="67" height="16"/>
+      <rect x="-75" y="-8" width="150" height="16"/>
+      <rect x="-75" y="19" width="67" height="16"/>
+      <rect x="8" y="19" width="67" height="16"/>
+    </g>
+    <!-- Bottom-Left: Ri (1 broken middle, 2 solid) -->
+    <g transform="translate(225, 450) rotate(33.69)">
+      <rect x="-75" y="-35" width="150" height="16"/>
+      <rect x="-75" y="-8" width="67" height="16"/>
+      <rect x="8" y="-8" width="67" height="16"/>
+      <rect x="-75" y="19" width="150" height="16"/>
+    </g>
+  </g>
+</svg>

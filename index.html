@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SLSA-Korea | Sri Lankan Students Association in Korea</title>
+  <meta name="description" content="Official digital platform of the Sri Lankan Students Association - Korea (재한 스리랑카학생연합회), connecting Sri Lankan students across the Republic of Korea.">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              800: '#162C54',
+              900: '#0E2040',
+              950: '#09152B',
+            },
+            royal: {
+              600: '#1D2088',
+              700: '#15186E',
+            },
+            gold: {
+              400: '#F5D352',
+              500: '#F3C71F',
+              600: '#DDAE10',
+            },
+            coral: {
+              600: '#BE3635',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-white text-gray-900 flex flex-col min-h-screen">
+
+  <!-- Sticky Header Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 transition-all duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo with Sri Lanka & South Korea Flags -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <img src="assets/brand/SLSA.png" alt="SLSA-Korea Logo" class="h-14 w-auto object-contain">
+        <div class="flex items-center gap-1.5 bg-slate-100/90 px-2.5 py-1.5 rounded-xl border border-slate-200 shadow-2xs" title="Sri Lanka 🇱🇰 & South Korea 🇰🇷 Partnership">
+          <img src="assets/brand/SriLanka.png" alt="Sri Lanka Flag" class="h-4 w-auto rounded-xs object-contain">
+          <span class="text-xs text-slate-300 font-bold">•</span>
+          <img src="assets/brand/Korea.webp" alt="South Korea Flag" class="h-4 w-auto rounded-xs object-contain">
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
+        <a href="index.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navHome">Home</a>
+        <a href="about.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navAbout">About Us</a>
+        <a href="events.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navEvents">Events</a>
+        <a href="membership.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navMembership">Membership</a>
+        <a href="achievements.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navAchievements">Achievements</a>
+        <a href="gallery.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navGallery">Gallery</a>
+        <a href="contact.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navContact">Contact Us</a>
+      </nav>
+
+      <!-- Right Header Actions (Language Switcher & Join CTA) -->
+      <div class="hidden lg:flex items-center gap-4">
+        <div class="flex items-center text-xs font-bold bg-slate-100 p-1 rounded-lg border border-slate-200">
+          <button class="lang-select-btn px-2.5 py-1 rounded-md transition-all text-navy-900 font-bold" data-lang="en">EN</button>
+          <span class="text-slate-300">|</span>
+          <button class="lang-select-btn px-2.5 py-1 rounded-md transition-all text-slate-500" data-lang="ko">한국어</button>
+        </div>
+        <a href="membership.html" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-sm transition-all transform hover:-translate-y-0.5" data-i18n="btnJoin">Join SLSA</a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <div class="flex lg:hidden items-center gap-3">
+        <div class="flex items-center text-xs font-bold bg-slate-100 p-1 rounded-lg border border-slate-200">
+          <button class="lang-select-btn px-2 py-0.5 rounded text-navy-900 font-bold" data-lang="en">EN</button>
+          <span class="text-slate-300">|</span>
+          <button class="lang-select-btn px-2 py-0.5 rounded text-slate-500" data-lang="ko">한</button>
+        </div>
+
+        <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Toggle menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-menu-backdrop" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden"></div>
+  <div id="mobile-menu-drawer" class="mobile-menu-drawer closed fixed top-0 right-0 w-80 max-w-[85vw] h-full bg-white z-50 shadow-2xl flex flex-col justify-between p-6">
+    <div>
+      <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-100">
+        <span class="text-sm font-bold text-slate-900" data-i18n="menuTitle">Navigation Menu</span>
+        <button id="mobile-menu-close" class="p-2 text-slate-500 hover:text-slate-900" aria-label="Close menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      
+      <nav class="flex flex-col gap-4 text-base font-semibold text-slate-800">
+        <a href="index.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navHome">Home</a>
+        <a href="about.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navAbout">About Us</a>
+        <a href="events.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navEvents">Events</a>
+        <a href="membership.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navMembership">Membership</a>
+        <a href="achievements.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navAchievements">Achievements</a>
+        <a href="gallery.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navGallery">Gallery</a>
+        <a href="contact.html" class="nav-link py-2" data-i18n="navContact">Contact Us</a>
+      </nav>
+    </div>
+
+    <div class="pt-6 border-t border-slate-100">
+      <a href="membership.html" class="block w-full py-3 text-center rounded-xl bg-navy-900 text-white font-bold text-sm shadow-md" data-i18n="btnJoin">Join SLSA</a>
+    </div>
+  </div>
+
+  <main class="flex-grow">
+
+    <!-- HERO SECTION (Featuring Home Folder Images) -->
+    <section class="relative bg-gradient-to-b from-slate-50 via-white to-white py-16 lg:py-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Hero Left Content -->
+          <div class="lg:col-span-7 space-y-6 text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full badge-navy text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-navy-900 animate-pulse"></span>
+              <span data-i18n="heroBadge">Official Student Body in ROK</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy-900 tracking-tight leading-tight" data-i18n="heroTitle">
+              Connecting Sri Lankan Students Across Korea
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl" data-i18n="heroSubtitle">
+              SLSA-Korea brings together Sri Lankan students, researchers and graduates across the Republic of Korea, creating a supportive community for academic growth, student welfare, cultural engagement and meaningful connections.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="membership.html" class="px-7 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-base shadow-md transition-all transform hover:-translate-y-0.5" data-i18n="heroCtaPrimary">
+                Join SLSA
+              </a>
+              <a href="events.html" class="px-7 py-3.5 rounded-xl bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-semibold text-base shadow-sm transition-all hover:bg-slate-50" data-i18n="heroCtaSecondary">
+                Explore Our Activities
+              </a>
+            </div>
+
+            <div class="pt-2">
+              <a href="about.html" class="inline-flex items-center text-sm font-bold text-navy-900 hover:text-royal-600 group" data-i18n="heroCtaLink">
+                Learn About SLSA →
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Right Display (Exclusively using official images from Home/ folder) -->
+          <div class="lg:col-span-5 relative">
+            <div class="relative mx-auto max-w-md lg:max-w-none space-y-4">
+              <!-- Home Image 1 -->
+              <div class="rounded-2xl overflow-hidden shadow-xl border-2 border-white">
+                <img src="assets/home/616347490_1411767704072497_4015021932638327009_n.jpg" alt="SLSA Community Gathering" class="w-full h-64 sm:h-72 object-cover hover:scale-105 transition-transform duration-500">
+              </div>
+              <!-- Home Image 2 -->
+              <div class="rounded-2xl overflow-hidden shadow-xl border-2 border-white">
+                <img src="assets/home/721517482_974669905531787_7253098410585132343_n.jpeg" alt="SLSA Member Event in Korea" class="w-full h-44 sm:h-48 object-cover hover:scale-105 transition-transform duration-500">
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EMBASSY RECOGNITION BANNER (Navy & Gold Theme) -->
+    <section class="bg-navy-950 text-white py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-r from-navy-900 via-navy-950 to-navy-900 rounded-2xl p-8 sm:p-10 border border-gold-500/30 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8">
+          
+          <div class="space-y-3 text-center lg:text-left max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md badge-gold text-xs font-bold uppercase tracking-wider">
+              Institutional Partnership
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white leading-snug" data-i18n="embassyBannerTitle">
+              Established with the Guidance and Support of the Embassy of Sri Lanka in Seoul
+            </h2>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="embassyBannerText">
+              The Sri Lankan Students Association in Korea was initiated by Sri Lankan students in 2010 and established in 2011 with the support of the Embassy of Sri Lanka in the Republic of Korea. In accordance with the Association's Constitution, the Ambassador of Sri Lanka to the Republic of Korea serves as the Advisor to SLSA-Korea.
+            </p>
+          </div>
+
+          <div class="shrink-0">
+            <a href="https://www.emb-seoul.gov.lk/en" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-sm shadow-md transition-all">
+              <span data-i18n="embassyBtn">Visit the Embassy Website</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SLSA PREVIEW (Using Home Folder Image) -->
+    <section class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          
+          <div class="space-y-6">
+            <span class="text-xs font-bold text-navy-900 uppercase tracking-widest">About Our Association</span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 leading-tight" data-i18n="aboutPreviewTitle">
+              A Community for Sri Lankan Students in Korea
+            </h2>
+            <p class="text-base text-slate-600 leading-relaxed" data-i18n="aboutPreviewText">
+              SLSA-Korea works to unite and strengthen Sri Lankan students while contributing positively to Sri Lanka's reputation in the Republic of Korea. The Association supports educational, social, cultural and recreational activities, promotes student welfare, and encourages cooperation among students, Sri Lankan and Korean institutions, professionals and community partners.
+            </p>
+            <div class="pt-2">
+              <a href="about.html" class="inline-flex items-center px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-sm transition-all" data-i18n="aboutPreviewBtn">
+                Discover Our Story →
+              </a>
+            </div>
+          </div>
+
+          <div class="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200">
+            <img src="assets/home/721517482_974669905531787_7253098410585132343_n.jpeg" alt="SLSA Community Gathering" class="w-full h-80 sm:h-96 object-cover">
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE FOCUS AREAS -->
+    <section class="py-16 sm:py-24 bg-slate-50 border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900" data-i18n="focusSectionTitle">Core Focus Areas</h2>
+          <p class="text-base text-slate-600" data-i18n="focusSectionSubtitle">Dedicated to enhancing the academic and personal lives of Sri Lankan students in Korea</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          
+          <!-- Focus 1 -->
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 card-hover flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-navy-900/10 text-navy-900 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+              </div>
+              <h3 class="text-lg font-bold text-navy-900" data-i18n="focus1Title">Student Welfare</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="focus1Text">Supporting the wellbeing, integration and community needs of Sri Lankan students in Korea.</p>
+            </div>
+          </div>
+
+          <!-- Focus 2 -->
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 card-hover flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-yellow-700 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+              </div>
+              <h3 class="text-lg font-bold text-navy-900" data-i18n="focus2Title">Academic & Professional Growth</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="focus2Text">Sharing educational opportunities, scholarships, research resources, career information and professional networks.</p>
+            </div>
+          </div>
+
+          <!-- Focus 3 -->
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 card-hover flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-navy-900/10 text-navy-900 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+              </div>
+              <h3 class="text-lg font-bold text-navy-900" data-i18n="focus3Title">Culture & Community</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="focus3Text">Celebrating Sri Lankan heritage while encouraging friendship and cultural exchange in Korea.</p>
+            </div>
+          </div>
+
+          <!-- Focus 4 -->
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 card-hover flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-yellow-700 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+              </div>
+              <h3 class="text-lg font-bold text-navy-900" data-i18n="focus4Title">Representation & Collaboration</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="focus4Text">Connecting students with the Embassy, universities, professional communities and relevant organizations.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED EVENTS -->
+    <section class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+          <div>
+            <span class="text-xs font-bold text-navy-900 uppercase tracking-widest">Our Activities</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1" data-i18n="homeEventsTitle">Featured Events & Activities</h2>
+          </div>
+          <a href="events.html" class="inline-flex items-center text-sm font-bold text-navy-900 hover:text-royal-600" data-i18n="viewAllEvents">
+            View All Events →
+          </a>
+        </div>
+
+        <div id="featured-events-grid" class="grid md:grid-cols-3 gap-8">
+          <!-- Rendered dynamically by js/events.js -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MEMBERSHIP CTA SECTION (Navy & Gold Theme) -->
+    <section class="py-16 bg-gradient-to-r from-navy-950 via-navy-900 to-navy-950 text-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight" data-i18n="homeMembershipTitle">
+          Be Part of the Sri Lankan Student Community in Korea
+        </h2>
+        <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed" data-i18n="homeMembershipText">
+          Connect with fellow students, participate in SLSA activities, discover academic and scholarship opportunities, and contribute to the Sri Lankan community in the Republic of Korea.
+        </p>
+        <div class="flex flex-wrap justify-center items-center gap-4 pt-4">
+          <a href="membership.html" class="px-8 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-base shadow-lg transition-all" data-i18n="btnBecomeMember">
+            Become a Member
+          </a>
+          <a href="membership.html" class="px-8 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-base transition-all" data-i18n="btnMembershipInfo">
+            Membership Information
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL MEDIA SECTION -->
+    <section class="py-16 sm:py-24 bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        
+        <div class="max-w-2xl mx-auto mb-12 space-y-3">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900" data-i18n="socialSectionTitle">Stay Connected with SLSA-Korea</h2>
+          <p class="text-sm sm:text-base text-slate-600" data-i18n="socialSectionSubtitle">Follow our official channels for real-time announcements, event updates, and community news</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl mx-auto">
+          
+          <!-- Facebook -->
+          <a href="https://web.facebook.com/slsakorea" target="_blank" rel="noopener noreferrer" class="p-6 rounded-2xl bg-slate-50 border border-slate-200 card-hover flex flex-col items-center gap-3 text-slate-800 hover:text-blue-600 transition-colors">
+            <svg class="w-9 h-9 text-blue-600" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            <span class="font-bold text-sm">Facebook</span>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/slsa_korea/" target="_blank" rel="noopener noreferrer" class="p-6 rounded-2xl bg-slate-50 border border-slate-200 card-hover flex flex-col items-center gap-3 text-slate-800 hover:text-pink-600 transition-colors">
+            <svg class="w-9 h-9 text-pink-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            <span class="font-bold text-sm">Instagram</span>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/company/slsa-korea/" target="_blank" rel="noopener noreferrer" class="p-6 rounded-2xl bg-slate-50 border border-slate-200 card-hover flex flex-col items-center gap-3 text-slate-800 hover:text-blue-700 transition-colors">
+            <svg class="w-9 h-9 text-blue-700" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            <span class="font-bold text-sm">LinkedIn</span>
+          </a>
+
+          <!-- TikTok -->
+          <a href="https://www.tiktok.com/@slsakorea" target="_blank" rel="noopener noreferrer" class="p-6 rounded-2xl bg-slate-50 border border-slate-200 card-hover flex flex-col items-center gap-3 text-slate-800 hover:text-slate-900 transition-colors">
+            <svg class="w-9 h-9 text-slate-900" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.82.57-1.34 1.54-1.35 2.54-.01 1.12.57 2.18 1.51 2.73 1.02.59 2.3.56 3.27-.08.83-.54 1.34-1.49 1.35-2.48.02-5.41.01-10.82.01-16.23z"/></svg>
+            <span class="font-bold text-sm">TikTok</span>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-950 text-slate-400 py-16 border-t border-navy-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-12 border-b border-slate-800">
+        
+        <!-- Col 1: Identity -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <img src="assets/brand/SLSA.png" alt="SLSA-Korea Logo" class="h-12 w-auto bg-white p-1 rounded-md">
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed" data-i18n="footerCol1Text">
+            Connecting and supporting Sri Lankan students across the Republic of Korea.
+          </p>
+        </div>
+
+        <!-- Col 2: Quick Links -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider" data-i18n="footerCol2Title">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html" class="hover:text-gold-400 transition-colors" data-i18n="navHome">Home</a></li>
+            <li><a href="about.html" class="hover:text-gold-400 transition-colors" data-i18n="navAbout">About Us</a></li>
+            <li><a href="events.html" class="hover:text-gold-400 transition-colors" data-i18n="navEvents">Events</a></li>
+            <li><a href="membership.html" class="hover:text-gold-400 transition-colors" data-i18n="navMembership">Membership</a></li>
+            <li><a href="achievements.html" class="hover:text-gold-400 transition-colors" data-i18n="navAchievements">Achievements</a></li>
+            <li><a href="gallery.html" class="hover:text-gold-400 transition-colors" data-i18n="navGallery">Gallery</a></li>
+            <li><a href="contact.html" class="hover:text-gold-400 transition-colors" data-i18n="navContact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Social Links -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider" data-i18n="footerCol3Title">Connect</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://web.facebook.com/slsakorea" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">Facebook</a></li>
+            <li><a href="https://www.instagram.com/slsa_korea/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">Instagram</a></li>
+            <li><a href="https://www.linkedin.com/company/slsa-korea/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">LinkedIn</a></li>
+            <li><a href="https://www.tiktok.com/@slsakorea" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">TikTok</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Embassy Link -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider" data-i18n="footerCol4Title">Institutional Partner</h4>
+          <p class="text-xs text-slate-300 font-semibold" data-i18n="footerEmbassyName">Embassy of Sri Lanka, Seoul, Republic of Korea</p>
+          <a href="https://www.emb-seoul.gov.lk/en" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-gold-400 hover:text-gold-300 font-medium">
+            <span>www.emb-seoul.gov.lk</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p data-i18n="footerCopyright">© 2026 Sri Lankan Students Association - Korea (SLSA-Korea). All rights reserved.</p>
+        <p data-i18n="footerTagline">Built to connect, support and represent Sri Lankan students in Korea.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top Button -->
+  <button id="back-to-top" class="fixed bottom-6 right-6 p-3 rounded-full bg-navy-900 text-white shadow-lg hover:bg-navy-800 transition-all hidden z-40 focus:outline-none" aria-label="Back to top">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+  </button>
+
+  <!-- JS Modules -->
+  <script src="js/translations.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

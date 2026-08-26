@@ -1,0 +1,119 @@
+/* SLSA-Korea Main Stylesheet - Logo Color Theme (#0E2040, #1D2088, #F3C71F, #BE3635) */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary-navy: #0E2040;
+  --navy-hover: #162C54;
+  --royal-blue: #1D2088;
+  --accent-gold: #F3C71F;
+  --gold-hover: #DDAE10;
+  --accent-coral: #BE3635;
+  --text-dark: #0F172A;
+  --text-muted: #64748B;
+  --bg-light: #F8FAFC;
+  --border-color: #E2E8F0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: var(--text-dark);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #94A3B8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #64748B;
+}
+
+/* Focus styles for accessibility */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--primary-navy);
+  outline-offset: 2px;
+}
+
+/* Card Hover Elevation */
+.card-hover {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -6px rgba(14, 32, 64, 0.12), 0 4px 8px -4px rgba(14, 32, 64, 0.06);
+}
+
+/* Custom Sticky Header Elevation */
+header.is-sticky {
+  box-shadow: 0 4px 20px -2px rgba(14, 32, 64, 0.08);
+  border-bottom-color: transparent;
+}
+
+/* Lightbox Modal Animations */
+.lightbox-modal {
+  transition: opacity 0.3s ease-in-out;
+}
+.lightbox-modal.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.lightbox-modal:not(.hidden) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Mobile Menu Animation */
+.mobile-menu-drawer {
+  transition: transform 0.3s ease-in-out;
+}
+.mobile-menu-drawer.closed {
+  transform: translateX(100%);
+}
+.mobile-menu-drawer.open {
+  transform: translateX(0);
+}
+
+/* Active Nav Indicator */
+.nav-link.active {
+  color: var(--primary-navy);
+  font-weight: 700;
+  border-bottom: 2px solid var(--primary-navy);
+}
+
+/* Badges Matching Logo Theme */
+.badge-navy {
+  background-color: rgba(14, 32, 64, 0.08);
+  color: var(--primary-navy);
+  border: 1px solid rgba(14, 32, 64, 0.2);
+}
+.badge-gold {
+  background-color: rgba(243, 199, 31, 0.15);
+  color: #856404;
+  border: 1px solid rgba(243, 199, 31, 0.4);
+}
+.badge-coral {
+  background-color: rgba(190, 54, 53, 0.1);
+  color: var(--accent-coral);
+  border: 1px solid rgba(190, 54, 53, 0.25);
+}
+
+/* Print styles */
+@media print {
+  header, footer, .no-print {
+    display: none !important;
+  }
+}

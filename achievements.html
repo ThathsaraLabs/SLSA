@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achievements | SLSA-Korea</title>
+  <meta name="description" content="Explore SLSA-Korea's institutional achievements, member accomplishments, and international cultural representation in South Korea.">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 800: '#162C54', 900: '#0E2040', 950: '#09152B' },
+            royal: { 600: '#1D2088' },
+            gold: { 400: '#F5D352', 500: '#F3C71F', 600: '#DDAE10' }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-white text-slate-800 flex flex-col min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 transition-all duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <img src="assets/brand/SLSA.png" alt="SLSA-Korea Logo" class="h-14 w-auto object-contain">
+        <div class="flex items-center gap-1.5 bg-slate-100/90 px-2.5 py-1.5 rounded-xl border border-slate-200 shadow-2xs" title="Sri Lanka 🇱🇰 & South Korea 🇰🇷 Partnership">
+          <img src="assets/brand/SriLanka.png" alt="Sri Lanka Flag" class="h-4 w-auto rounded-xs object-contain">
+          <span class="text-xs text-slate-300 font-bold">•</span>
+          <img src="assets/brand/Korea.webp" alt="South Korea Flag" class="h-4 w-auto rounded-xs object-contain">
+        </div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
+        <a href="index.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navHome">Home</a>
+        <a href="about.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navAbout">About Us</a>
+        <a href="events.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navEvents">Events</a>
+        <a href="membership.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navMembership">Membership</a>
+        <a href="achievements.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navAchievements">Achievements</a>
+        <a href="gallery.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navGallery">Gallery</a>
+        <a href="contact.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navContact">Contact Us</a>
+      </nav>
+      <div class="hidden lg:flex items-center gap-4">
+        <div class="flex items-center text-xs font-bold bg-slate-100 p-1 rounded-lg border border-slate-200">
+          <button class="lang-select-btn px-2.5 py-1 rounded-md transition-all text-navy-900 font-bold" data-lang="en">EN</button>
+          <span class="text-slate-300">|</span>
+          <button class="lang-select-btn px-2.5 py-1 rounded-md transition-all text-slate-500" data-lang="ko">한국어</button>
+        </div>
+        <a href="membership.html" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-sm transition-all" data-i18n="btnJoin">Join SLSA</a>
+      </div>
+      <div class="flex lg:hidden items-center gap-3">
+        <div class="flex items-center text-xs font-bold bg-slate-100 p-1 rounded-lg border border-slate-200">
+          <button class="lang-select-btn px-2 py-0.5 rounded text-navy-900 font-bold" data-lang="en">EN</button>
+          <span class="text-slate-300">|</span>
+          <button class="lang-select-btn px-2 py-0.5 rounded text-slate-500" data-lang="ko">한</button>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobile-menu-backdrop" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden"></div>
+  <div id="mobile-menu-drawer" class="mobile-menu-drawer closed fixed top-0 right-0 w-80 max-w-[85vw] h-full bg-white z-50 shadow-2xl flex flex-col justify-between p-6">
+    <div>
+      <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-100">
+        <span class="text-sm font-bold text-slate-900" data-i18n="menuTitle">Navigation Menu</span>
+        <button id="mobile-menu-close" class="p-2 text-slate-500 hover:text-slate-900"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+      <nav class="flex flex-col gap-4 text-base font-semibold text-slate-800">
+        <a href="index.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navHome">Home</a>
+        <a href="about.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navAbout">About Us</a>
+        <a href="events.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navEvents">Events</a>
+        <a href="membership.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navMembership">Membership</a>
+        <a href="achievements.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navAchievements">Achievements</a>
+        <a href="gallery.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navGallery">Gallery</a>
+        <a href="contact.html" class="nav-link py-2" data-i18n="navContact">Contact Us</a>
+      </nav>
+    </div>
+    <div class="pt-6 border-t border-slate-100">
+      <a href="membership.html" class="block w-full py-3 text-center rounded-xl bg-navy-900 text-white font-bold text-sm shadow-md" data-i18n="btnJoin">Join SLSA</a>
+    </div>
+  </div>
+
+  <main class="flex-grow">
+
+    <!-- PAGE HEADER -->
+    <section class="bg-slate-50 border-b border-slate-200 py-12 sm:py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight" data-i18n="achievementsHeaderTitle">Achievements & Recognition</h1>
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed" data-i18n="achievementsHeaderSubtitle">
+          Celebrating SLSA-Korea's contribution to student development, Sri Lankan culture and individual member excellence.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION: SLSA MEMBERS' ACHIEVEMENTS (Using Achivements folder images) -->
+    <section class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+          <span class="text-xs font-bold text-navy-900 uppercase tracking-widest">Excellence & Pride</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900" data-i18n="memberAchieveTitle">SLSA Members' Achievements & Honors</h2>
+          <p class="text-base text-slate-600" data-i18n="memberAchieveSubtitle">Showcasing the academic, research, cultural, and leadership accomplishments of Sri Lankan students in the Republic of Korea</p>
+        </div>
+
+        <!-- 5 Member Achievement Cards (Matching exact photo poster contents) -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- Card 1 (Ishani Wimanta) -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden card-hover flex flex-col h-full">
+            <div class="h-56 overflow-hidden relative">
+              <img src="assets/achievements/1.jpg" alt="Professional Qualification & Employment Achievement - Ishani Wimanta" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+              <span class="absolute top-3 left-3 px-3 py-1 text-xs font-bold rounded-full bg-navy-900 text-white shadow">
+                Professional & Employment
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div class="space-y-2">
+                <h3 class="text-xl font-bold text-navy-900" data-i18n="achieve1Title">Nursing Assistant Qualification & Employment</h3>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="achieve1Text">Congratulations to Ishani Wimanta (Changshin University) for passing the Korean Nursing Assistant Qualification Exam and securing employment at Yeongho Nursing Home for the Elderly (Jan 2026) — becoming the university's first international graduate to achieve this milestone.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 (Sansala & Hanshini) -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden card-hover flex flex-col h-full">
+            <div class="h-56 overflow-hidden relative">
+              <img src="assets/achievements/2.jpg" alt="Outstanding Paper Award - Sansala & Hanshini" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+              <span class="absolute top-3 left-3 px-3 py-1 text-xs font-bold rounded-full bg-gold-500 text-navy-950 shadow">
+                Outstanding Paper Award
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div class="space-y-2">
+                <h3 class="text-xl font-bold text-navy-900" data-i18n="achieve2Title">KSIC 2025 Fall Conference Paper Award</h3>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="achieve2Text">Congratulations to Sansala and Hanshini (Changshin University) for winning the Outstanding Paper Award at the Korea Society for Industrial Convergence 2025 Fall Conference for their research on "AI-based PPE Monitoring and Smart Factory Safety".</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 (Deshan Ranathunga) -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden card-hover flex flex-col h-full">
+            <div class="h-56 overflow-hidden relative">
+              <img src="assets/achievements/3.jpg" alt="Assistant Professor Appointment - Deshan Ranathunga" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+              <span class="absolute top-3 left-3 px-3 py-1 text-xs font-bold rounded-full bg-navy-900 text-white shadow">
+                Faculty Appointment
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div class="space-y-2">
+                <h3 class="text-xl font-bold text-navy-900" data-i18n="achieve3Title">Assistant Professor Appointment</h3>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="achieve3Text">Honoring former SLSA President & current Executive Committee member Deshan Ranathunga, appointed as Assistant Professor at Namseoul University, Cheonan, specializing in Korean Literature.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 (Thathsara Nanayakkara) -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden card-hover flex flex-col h-full">
+            <div class="h-56 overflow-hidden relative">
+              <img src="assets/achievements/4.jpg" alt="Master of Engineering Graduation & Research Excellence - Thathsara Nanayakkara" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+              <span class="absolute top-3 left-3 px-3 py-1 text-xs font-bold rounded-full bg-gold-500 text-navy-950 shadow">
+                Academic & Research
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div class="space-y-2">
+                <h3 class="text-xl font-bold text-navy-900" data-i18n="achieve4Title">Master's Degree & Research Excellence</h3>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="achieve4Text">Celebrating SLSA Assistant Secretary Thathsara Nanayakkara for completing M.Eng. at Pukyong National University with 3 Journal Papers (2 Q1), 4 Conference Publications (KMMS Best Paper, MITA Top 14), BK21 Scholar honors, and a Korean Patent Application.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 (Lahiru Yasas) -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden card-hover flex flex-col h-full sm:col-span-2 lg:col-span-1">
+            <div class="h-56 overflow-hidden relative">
+              <img src="assets/achievements/5.jpg" alt="Best Poster Award - Lahiru Yasas" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+              <span class="absolute top-3 left-3 px-3 py-1 text-xs font-bold rounded-full bg-navy-900 text-white shadow">
+                Best Poster Award
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div class="space-y-2">
+                <h3 class="text-xl font-bold text-navy-900" data-i18n="achieve5Title">Best Poster Award — Pharmaceutical Society</h3>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="achieve5Text">Celebrating Lahiru Yasas from Chungnam National University, Daejeon, awarded the Best Poster Award at the Pharmaceutical Society of Korea for outstanding research contribution and scientific presentation.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- MEDIA FEATURE HIGHLIGHT CARD -->
+    <section class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-3xl p-8 sm:p-12 shadow-md grid lg:grid-cols-12 gap-8 items-center">
+          
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-block px-3 py-1 text-xs font-bold rounded-full badge-gold">Media Recognition</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900" data-i18n="mediaFeatureTitle">
+              SLSA-Korea New Year Festival Featured in Sri Lankan Media
+            </h2>
+            <p class="text-base text-slate-700 leading-relaxed" data-i18n="mediaFeatureText">
+              SLSA-Korea's Sinhala and Tamil New Year celebration brought together Sri Lankan students, community members and friends in Korea to celebrate traditional culture, friendship and community spirit. The event received media coverage in Sri Lanka, highlighting the Association's efforts to preserve and promote Sri Lankan cultural traditions overseas.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 relative rounded-2xl overflow-hidden shadow-lg border border-amber-200">
+            <img src="assets/events/5.jpg" alt="Media Feature New Year Festival" class="w-full h-64 sm:h-72 object-cover">
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE OF ENGAGEMENTS -->
+    <section class="py-16 sm:py-24 bg-white border-t border-slate-200">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-16 space-y-3">
+          <span class="text-xs font-bold text-navy-900 uppercase tracking-widest">Key Impact</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900" data-i18n="timelineTitle">Milestones & Key Engagements</h2>
+        </div>
+
+        <!-- Vertical Timeline -->
+        <div class="relative border-l-2 border-navy-900/30 ml-4 sm:ml-32 space-y-12">
+          
+          <div class="relative pl-8 sm:pl-10">
+            <div class="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-navy-900 text-white flex items-center justify-center font-bold text-xs shadow">
+              2026
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 card-hover space-y-2">
+              <span class="text-xs font-bold text-yellow-700 uppercase">Culture & International Representation</span>
+              <h3 class="text-xl font-bold text-navy-900">Busan International Student Festival 2026</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Promoted Sri Lankan heritage, clothing, music, traditional games, and interactive AI experiences at Busan Asiad Main Stadium to an international audience.
+              </p>
+            </div>
+          </div>
+
+          <div class="relative pl-8 sm:pl-10">
+            <div class="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-navy-900 text-white flex items-center justify-center font-bold text-xs shadow">
+              2026
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 card-hover space-y-2">
+              <span class="text-xs font-bold text-yellow-700 uppercase">Tech & Heritage Innovation</span>
+              <h3 class="text-xl font-bold text-navy-900">First Mixed Reality Digital Mihinthalaya & Poson Bhakthi Gee</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Pioneered the integration of Mixed Reality (MR) for cultural-religious heritage preservation during Poson Maha Pinkama in Asan.
+              </p>
+            </div>
+          </div>
+
+          <div class="relative pl-8 sm:pl-10">
+            <div class="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-navy-900 text-white flex items-center justify-center font-bold text-xs shadow">
+              2026
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 card-hover space-y-2">
+              <span class="text-xs font-bold text-yellow-700 uppercase">Community & Diplomatic Service</span>
+              <h3 class="text-xl font-bold text-navy-900">Volunteer Corps at “Pulse of Sri Lanka”</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Provided volunteer orchestration and guest support for the national dance showcase organized by the Embassy of Sri Lanka at Kkumbit Theater, Seoul.
+              </p>
+            </div>
+          </div>
+
+          <div class="relative pl-8 sm:pl-10">
+            <div class="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-navy-900 text-white flex items-center justify-center font-bold text-xs shadow">
+              2026
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 card-hover space-y-2">
+              <span class="text-xs font-bold text-yellow-700 uppercase">Tourism & Global Award</span>
+              <h3 class="text-xl font-bold text-navy-900">41st Seoul International Travel Fair Recognition</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Supported the Sri Lanka Pavilion at COEX, winning national presentation and cultural showcase accolades.
+              </p>
+            </div>
+          </div>
+
+          <div class="relative pl-8 sm:pl-10">
+            <div class="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-navy-900 text-white flex items-center justify-center font-bold text-xs shadow">
+              2026
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 card-hover space-y-2">
+              <span class="text-xs font-bold text-yellow-700 uppercase">Institutional Policy Collaboration</span>
+              <h3 class="text-xl font-bold text-navy-900">High-level Embassy Consultative Meeting</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Engaged in formal discussions with the Embassy of Sri Lanka in Seoul regarding student safety, academic grants, and career mentorship initiatives.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-400 py-16 border-t border-navy-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-12 border-b border-slate-800">
+        <div class="space-y-4">
+          <img src="assets/brand/SLSA.png" alt="SLSA-Korea Logo" class="h-12 w-auto bg-white p-1 rounded-md">
+          <p class="text-xs text-slate-400 leading-relaxed" data-i18n="footerCol1Text">Connecting and supporting Sri Lankan students across the Republic of Korea.</p>
+        </div>
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider" data-i18n="footerCol2Title">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html" class="hover:text-gold-400 transition-colors" data-i18n="navHome">Home</a></li>
+            <li><a href="about.html" class="hover:text-gold-400 transition-colors" data-i18n="navAbout">About Us</a></li>
+            <li><a href="events.html" class="hover:text-gold-400 transition-colors" data-i18n="navEvents">Events</a></li>
+            <li><a href="membership.html" class="hover:text-gold-400 transition-colors" data-i18n="navMembership">Membership</a></li>
+            <li><a href="achievements.html" class="hover:text-gold-400 transition-colors" data-i18n="navAchievements">Achievements</a></li>
+            <li><a href="gallery.html" class="hover:text-gold-400 transition-colors" data-i18n="navGallery">Gallery</a></li>
+            <li><a href="contact.html" class="hover:text-gold-400 transition-colors" data-i18n="navContact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider" data-i18n="footerCol3Title">Connect</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://web.facebook.com/slsakorea" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">Facebook</a></li>
+            <li><a href="https://www.instagram.com/slsa_korea/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">Instagram</a></li>
+            <li><a href="https://www.linkedin.com/company/slsa-korea/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">LinkedIn</a></li>
+            <li><a href="https://www.tiktok.com/@slsakorea" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">TikTok</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider" data-i18n="footerCol4Title">Institutional Partner</h4>
+          <p class="text-xs text-slate-300 font-semibold" data-i18n="footerEmbassyName">Embassy of Sri Lanka, Seoul, Republic of Korea</p>
+          <a href="https://www.emb-seoul.gov.lk/en" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-gold-400 hover:text-gold-300 font-medium">
+            <span>www.emb-seoul.gov.lk</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p data-i18n="footerCopyright">© 2026 Sri Lankan Students Association - Korea (SLSA-Korea). All rights reserved.</p>
+        <p data-i18n="footerTagline">Built to connect, support and represent Sri Lankan students in Korea.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" class="fixed bottom-6 right-6 p-3 rounded-full bg-navy-900 text-white shadow-lg hover:bg-navy-800 transition-all hidden z-40 focus:outline-none" aria-label="Back to top">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+  </button>
+
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 120" width="500" height="120">
+  <!-- SLSA Crest / Emblem -->
+  <g transform="translate(10, 10)">
+    <!-- Outer Shield / Circle with Maroon Border -->
+    <rect x="0" y="0" width="100" height="100" rx="20" fill="#7A1F2B"/>
+    <!-- Gold Accent Ring -->
+    <rect x="5" y="5" width="90" height="90" rx="16" fill="none" stroke="#C9A227" stroke-width="2"/>
+    
+    <!-- Stylized Lion & Graduation Cap Concept -->
+    <!-- Cap top -->
+    <path d="M 50,22 L 80,35 L 50,48 L 20,35 Z" fill="#C9A227"/>
+    <path d="M 32,41 L 32,58 C 32,66 68,66 68,58 L 68,41" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+    <path d="M 75,37 L 75,60" fill="none" stroke="#C9A227" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="75" cy="62" r="3" fill="#C9A227"/>
+    
+    <!-- Emblem text inside shield -->
+    <text x="50" y="85" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="16" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">SLSA</text>
+  </g>
+  
+  <!-- Text Brand -->
+  <!-- Primary Title -->
+  <text x="125" y="48" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="24" fill="#1F2937" letter-spacing="-0.5">SLSA-KOREA</text>
+  <text x="125" y="70" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="600" font-size="13" fill="#7A1F2B" letter-spacing="0.5">Sri Lankan Students Association - Korea</text>
+  <!-- Korean Subtitle -->
+  <text x="125" y="92" font-family="'Noto Sans KR', sans-serif" font-weight="500" font-size="14" fill="#667085" letter-spacing="0">재한 스리랑카학생연합회</text>
+</svg>
