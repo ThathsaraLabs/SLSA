@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study in Korea | SLSA-Korea</title>
+  <meta name="description" content="Plan your studies in South Korea with SLSA-Korea. Browse 23 universities, find scholarships and prepare for your student visa.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 800: '#162C54', 900: '#0E2040', 950: '#09152B' },
+            royal: { 600: '#1D2088' },
+            gold: { 400: '#F5D352', 500: '#F3C71F', 600: '#DDAE10' }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/study.css">
+  <script src="js/study.js" defer></script>
+</head>
+<body class="bg-white text-slate-800 flex flex-col min-h-screen">
+
+  <a class="study-skip" href="#study-guide">Skip to study guide</a>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 transition-all duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <img src="assets/brand/SLSA.png" alt="SLSA-Korea Logo" class="h-14 w-auto object-contain">
+        <div class="flex items-center gap-1.5 bg-slate-100/90 px-2.5 py-1.5 rounded-xl border border-slate-200 shadow-2xs" title="Sri Lanka 🇱🇰 & South Korea 模 Partnership">
+          <img src="assets/brand/SriLanka.png" alt="Sri Lanka Flag" class="h-4 w-auto rounded-xs object-contain">
+          <span class="text-xs text-slate-300 font-bold">•</span>
+          <img src="assets/brand/Korea.webp" alt="South Korea Flag" class="h-4 w-auto rounded-xs object-contain">
+        </div>
+      </a>
+      <nav class="hidden xl:flex items-center gap-5 text-sm font-semibold text-slate-700">
+        <a href="index.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navHome">Home</a>
+        <a href="about.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navAbout">About Us</a>
+        <a href="events.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navEvents">Events</a>
+        <a href="membership.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navMembership">Membership</a>
+        <a href="study-in-korea.html" class="nav-link hover:text-navy-900 transition-colors py-2" aria-current="page" data-i18n="navStudy">Study in Korea</a>
+        <a href="achievements.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navAchievements">Achievements</a>
+        <a href="gallery.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navGallery">Gallery</a>
+        <a href="contact.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navContact">Contact Us</a>
+      </nav>
+      <div class="hidden xl:flex items-center gap-4">
+        <div class="flex items-center text-xs font-bold bg-slate-100 p-1 rounded-lg border border-slate-200">
+          <button class="lang-select-btn px-2.5 py-1 rounded-md transition-all text-navy-900 font-bold" data-lang="en">EN</button>
+          <span class="text-slate-300">|</span>
+          <button class="lang-select-btn px-2.5 py-1 rounded-md transition-all text-slate-500" data-lang="ko">한국어</button>
+        </div>
+        <a href="membership.html" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-sm transition-all" data-i18n="btnJoin">Join SLSA</a>
+      </div>
+      <div class="flex xl:hidden items-center gap-3">
+        <div class="flex items-center text-xs font-bold bg-slate-100 p-1 rounded-lg border border-slate-200">
+          <button class="lang-select-btn px-2 py-0.5 rounded text-navy-900 font-bold" data-lang="en">EN</button>
+          <span class="text-slate-300">|</span>
+          <button class="lang-select-btn px-2 py-0.5 rounded text-slate-500" data-lang="ko">한</button>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobile-menu-backdrop" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden"></div>
+  <div id="mobile-menu-drawer" class="mobile-menu-drawer closed overflow-y-auto fixed top-0 right-0 w-80 max-w-[85vw] h-full bg-white z-50 shadow-2xl flex flex-col justify-between p-6">
+    <div>
+      <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-100">
+        <span class="text-sm font-bold text-slate-900" data-i18n="menuTitle">Navigation Menu</span>
+        <button id="mobile-menu-close" class="p-2 text-slate-500 hover:text-slate-900"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+      <nav class="flex flex-col gap-4 text-base font-semibold text-slate-800">
+        <a href="index.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navHome">Home</a>
+        <a href="about.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navAbout">About Us</a>
+        <a href="events.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navEvents">Events</a>
+        <a href="membership.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navMembership">Membership</a>
+        <a href="study-in-korea.html" class="nav-link py-2 border-b border-slate-50" aria-current="page" data-i18n="navStudy">Study in Korea</a>
+        <a href="achievements.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navAchievements">Achievements</a>
+        <a href="gallery.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navGallery">Gallery</a>
+        <a href="contact.html" class="nav-link py-2" data-i18n="navContact">Contact Us</a>
+      </nav>
+    </div>
+    <div class="pt-6 border-t border-slate-100">
+      <a href="membership.html" class="block w-full py-3 text-center rounded-xl bg-navy-900 text-white font-bold text-sm shadow-md" data-i18n="btnJoin">Join SLSA</a>
+    </div>
+  </div>
+
+
+  <main id="study-guide" tabindex="-1" class="study flex-grow" lang="en">
+    <section class="study-hero" aria-labelledby="study-title">
+      <div class="study-wrap study-hero-grid">
+        <div class="study-hero-copy">
+          <p class="study-kicker">SLSA Korea · Guide for Sri Lankan students</p>
+          <h1 id="study-title">Study in<br><em>South Korea.</em></h1>
+          <p>Find a university, plan your application and get ready for your move to Korea.</p>
+          <div class="study-actions">
+            <a class="study-button study-button-primary" href="#universities">Explore universities <span aria-hidden="true">↗</span></a>
+            <a class="study-button study-button-secondary" href="#visas">View visa checklist</a>
+          </div>
+        </div>
+        <figure class="study-campus">
+          <img src="assets/study/yonsei-campus.webp" alt="Underwood Hall at Yonsei University in Seoul" fetchpriority="high">
+          <figcaption>Underwood Hall · Yonsei University <a href="https://commons.wikimedia.org/wiki/File:Yonseiunderwood.jpg">Photo by Kimhs5400</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+        </figure>
+      </div>
+    </section>
+    <nav class="study-jump" aria-label="Study guide sections">
+      <div class="study-wrap">
+        <a href="#planning">Planning</a><a href="#universities">Universities</a><a href="#language">Language</a>
+        <a href="#scholarships">Scholarships</a><a href="#visas">Student visas</a><a href="#resources">Resources</a><a href="#student-community">SLSA support</a>
+      </div>
+    </nav>
+    <section id="planning" class="study-section study-wrap">
+      <p class="study-kicker">Application planning</p>
+      <h2>Choose your intake</h2>
+      <p class="study-intro">South Korea has more than 400 higher education institutions across the national, public and private sectors. Universities combine advanced research facilities with a chance to experience Korean campus life. Study options span engineering, IT, business, medicine, natural sciences, arts, humanities and social sciences.</p>
+      <div class="study-grid study-grid-three">
+        <article class="study-card"><h3>Spring semester</h3><p class="study-stat">March–June</p></article>
+        <article class="study-card"><h3>Fall semester</h3><p class="study-stat">September–December</p></article>
+        <article class="study-card"><h3>Application preparation</h3><p class="study-stat">8–12 months ahead</p></article>
+      </div>
+      <p>Tuition depends on the institution and programme. National universities typically charge less than private universities. Many institutions offer merit scholarships or tuition waivers. Check the teaching language and entry requirements when you shortlist a programme.</p>
+    </section>
+    <section id="universities" class="study-section study-tint">
+      <div class="study-wrap">
+        <p class="study-kicker">University directory</p>
+        <h2>Find a Korean university</h2>
+        <p class="study-intro">Browse all 23 universities listed by the Sri Lankan Embassy in Seoul. Visit each university’s website for programmes, deadlines and international admissions.</p>
+        <div id="university-filter" class="study-filter" hidden>
+          <label for="university-search">Search universities</label>
+          <input id="university-search" type="search" placeholder="e.g. Yonsei or KAIST" autocomplete="off" aria-controls="university-list">
+          <p id="university-count" role="status"></p>
+        </div>
+        <ul id="university-list" class="study-universities">
+          <li><a href="https://en.snu.ac.kr/">
+            <span class="study-mark" aria-hidden="true">SNU<img src="assets/study/snu.svg" loading="lazy" decoding="async" alt=""></span>
+            <span><strong>Seoul National University</strong><small>en.snu.ac.kr</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://www.korea.ac.kr/">
+            <span class="study-mark" aria-hidden="true">KU<img src="assets/study/ku.svg" loading="lazy" decoding="async" alt=""></span>
+            <span><strong>Korea University</strong><small>korea.ac.kr</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://www.yonsei.ac.kr/">
+            <span class="study-mark" aria-hidden="true">YU<img src="assets/study/yonsei.png" loading="lazy" decoding="async" alt=""></span>
+            <span><strong>Yonsei University</strong><small>yonsei.ac.kr</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://www.kaist.ac.kr/">
+            <span class="study-mark" aria-hidden="true">KAIST</span>
+            <span><strong>Korea Advanced Institute of Science and Technology (KAIST)</strong><small>kaist.ac.kr</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://www.hanyang.ac.kr/">
+            <span class="study-mark" aria-hidden="true">HYU</span>
+            <span><strong>Hanyang University</strong><small>hanyang.ac.kr</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://www.pusan.ac.kr/">
+            <span class="study-mark" aria-hidden="true">PNU<img src="assets/study/pnu.svg" loading="lazy" decoding="async" alt=""></span>
+            <span><strong>Pusan National University</strong><small>pusan.ac.kr</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://www.ewha.ac.kr/">
+            <span class="study-mark" aria-hidden="true">EWHA</span>
+            <span><strong>Ewha Womans University</strong><small>ewha.ac.kr</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://www.postech.ac.kr/">
+            <span class="study-mark" aria-hidden="true">POSTECH</span>
+            <span><strong>Pohang University of Science and Technology (POSTECH)</strong><small>postech.ac.kr</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://www.cau.ac.kr/">
+            <span class="study-mark" aria-hidden="true">CAU<img src="assets/study/cau.svg" loading="lazy" decoding="async" alt=""></span>
+            <span><strong>Chung-Ang University</strong><small>cau.ac.kr</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://www.skku.edu/">
+            <span class="study-mark" aria-hidden="true">SKKU<img src="assets/study/skku.svg" loading="lazy" decoding="async" alt=""></span>
+            <span><strong>Sungkyunkwan University</strong><small>skku.edu</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://www.sogang.ac.kr/">
+            <span class="study-mark" aria-hidden="true">SU<img src="assets/study/sogang.svg" loading="lazy" decoding="async" alt=""></span>
+            <span><strong>Sogang University</strong><small>sogang.ac.kr</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://www.hufs.ac.kr/">
+            <span class="study-mark" aria-hidden="true">HUFS</span>
+            <span><strong>Hankuk University of Foreign Studies</strong><small>hufs.ac.kr</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://www.konkuk.ac.kr/">
+            <span class="study-mark" aria-hidden="true">KONKUK</span>
+            <span><strong>Konkuk University</strong><small>konkuk.ac.kr</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://www.khu.ac.kr/">
+            <span class="study-mark" aria-hidden="true">KHU<img src="assets/study/khu.svg" loading="lazy" decoding="async" alt=""></span>
+            <span><strong>Kyung Hee University</strong><small>khu.ac.kr</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://en.knu.ac.kr/">
+            <span class="study-mark" aria-hidden="true">KNU</span>
+            <span><strong>Kyungpook National University</strong><small>en.knu.ac.kr</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://www.inha.ac.kr/">
+            <span class="study-mark" aria-hidden="true">INHA</span>
+            <span><strong>Inha University</strong><small>inha.ac.kr</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://www.dongguk.edu/">
+            <span class="study-mark" aria-hidden="true">DGU</span>
+            <span><strong>Dongguk University</strong><small>dongguk.edu</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://plus.cnu.ac.kr/">
+            <span class="study-mark" aria-hidden="true">CNU</span>
+            <span><strong>Chungnam National University</strong><small>plus.cnu.ac.kr</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://www.jejunu.ac.kr/">
+            <span class="study-mark" aria-hidden="true">JNU</span>
+            <span><strong>Jeju National University</strong><small>jejunu.ac.kr</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://www.hongik.ac.kr/">
+            <span class="study-mark" aria-hidden="true">HONGIK<img src="assets/study/hongik.svg" loading="lazy" decoding="async" alt=""></span>
+            <span><strong>Hongik University</strong><small>hongik.ac.kr</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://www.catholic.ac.kr/">
+            <span class="study-mark" aria-hidden="true">CUK<img src="assets/study/cuk.svg" loading="lazy" decoding="async" alt=""></span>
+            <span><strong>The Catholic University of Korea</strong><small>catholic.ac.kr</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://www.kookmin.ac.kr/">
+            <span class="study-mark" aria-hidden="true">KMU</span>
+            <span><strong>Kookmin University</strong><small>kookmin.ac.kr</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+          <li><a href="https://www.pknu.ac.kr/">
+            <span class="study-mark" aria-hidden="true">PKNU</span>
+            <span><strong>Pukyong National University</strong><small>pknu.ac.kr</small></span>
+            <span aria-hidden="true">↗</span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+    <div class="study-wrap study-section study-grid study-grid-two study-duo">
+      <section id="language" class="study-card">
+        <p class="study-kicker">Entry requirements</p>
+        <h2>Language proficiency</h2>
+        <p>Many undergraduate degrees are taught in Korean. Some universities offer degrees taught entirely in English. Depending on your programme, the university may ask for one of these:</p>
+        <ul class="study-list">
+          <li>A score from the Test of Proficiency in Korean (TOPIK)</li>
+          <li>Completion of the university’s Korean language course</li>
+          <li>IELTS, TOEFL or an equivalent qualification for an English-taught programme</li>
+        </ul>
+        <p>Check the admissions notice for your programme. TOPIK is the general proficiency exam. EPS-TOPIK is used for employment under the Employment Permit System.</p>
+        <a href="https://www.topik.go.kr/">Visit the official TOPIK website ↗</a>
+      </section>
+      <section id="scholarships" class="study-card">
+        <p class="study-kicker">Funding</p>
+        <h2>Scholarships and fee support</h2>
+        <ul class="study-list">
+          <li>Global Korea Scholarship (GKS)</li>
+          <li>Merit awards from universities</li>
+          <li>Tuition waivers</li>
+          <li>Government-funded awards for research</li>
+          <li>Graduate assistantships</li>
+        </ul>
+        <p>Check the national Study in Korea portal and your university’s scholarship pages for eligibility and deadlines.</p>
+        <a href="https://www.studyinkorea.go.kr/en/plan/scholarship.do">Explore scholarships on Study in Korea ↗</a>
+      </section>
+    </div>
+    <section id="visas" class="study-section study-tint">
+      <div class="study-wrap">
+        <p class="study-kicker">Immigration</p>
+        <h2>Student visas</h2>
+        <p class="study-intro">Start with the visa category that fits your programme. Before submitting your application, follow the latest checklist from the Korean Embassy in Sri Lanka.</p>
+        <div class="study-grid study-grid-two">
+          <article class="study-card">
+            <h3><span class="study-code">D-2</span> Student visa</h3>
+            <p>For associate, bachelor’s, master’s and doctoral degrees, as well as approved exchange and research programmes.</p>
+            <a href="https://lka.mofa.go.kr/lk-en/brd/m_2318/view.do?seq=761390">Official D-2 degree checklist ↗</a>
+          </article>
+          <article class="study-card">
+            <h3><span class="study-code">D-4</span> General training visa</h3>
+            <p>For Korean language courses and other approved non-degree training. After completing language study and gaining admission to a degree, you may be eligible to apply to change to D-2 status.</p>
+            <a href="https://overseas.mofa.go.kr/lk-en/brd/m_2318/view.do?page=1&amp;seq=761391">Official D-4-1 language study checklist ↗</a>
+          </article>
+        </div>
+        <div class="study-card study-checklist">
+          <h3>Documents to prepare</h3>
+          <p>Use this list to plan ahead. Your visa category and circumstances determine the documents you must submit.</p>
+          <ul class="study-list study-docs">
+            <li>Filled-in visa application form</li><li>Passport with at least six months of validity</li>
+            <li>One recent colour passport photo</li><li>Original admission certificate from the Korean university</li>
+            <li>Tuition payment receipt, if applicable</li><li>Recent bank statements and a bank balance confirmation to show available funds</li>
+            <li>Academic certificates and transcripts</li><li>Copy of your passport</li>
+            <li>Copy of your National Identity Card</li><li>Copy of your birth certificate</li>
+            <li>Flight itinerary, if requested</li><li>TB examination report, if required</li>
+            <li>Visa application fee</li><li>Any further documents requested by the Korean Embassy or immigration authorities</li>
+          </ul>
+          <h4>For D-2 degree applicants</h4>
+          <p>Prepare any applicable prior degree certificates, transcripts and other academic records the admitting university requests. Follow the current Sri Lankan and Korean Embassy authentication rules for Sri Lankan public documents.</p>
+        </div>
+      </div>
+    </section>
+    <section id="resources" class="study-wrap study-section">
+      <p class="study-kicker">Official guidance and further reading</p>
+      <h2>Useful links</h2>
+      <ul class="study-resource-list study-grid study-grid-three">
+        <li><a href="https://www.studyinkorea.go.kr/">Study in Korea portal <span>National guide to universities and admissions</span></a></li>
+        <li><a href="https://www.hikorea.go.kr/">Hi Korea <span>Immigration information and services</span></a></li>
+        <li><a href="https://www.topik.go.kr/">TOPIK <span>Korean proficiency test information</span></a></li>
+        <li><a href="https://www.studyinkorea.go.kr/en/plan/scholarship.do">Global Korea Scholarship <span>GKS and other funding options</span></a></li>
+        <li><a href="https://www.koreatimes.co.kr/southkorea/education/k-universities/rankings/20260918/top-korean-universities-hold-firm-as-new-contenders-gain-ground">The Korea Times <span>2027 university rankings</span></a></li>
+        <li><a href="https://overseas.mofa.go.kr/lk-en/brd/m_2318/list.do">Korean Embassy in Sri Lanka <span>Visa services and current requirements</span></a></li>
+      </ul>
+      <p>Use the university’s admissions notices and the Korean Embassy’s visa instructions to confirm current requirements. This guide draws on the <a href="https://www.emb-seoul.gov.lk/en/study-in-korea">Sri Lankan Embassy in Seoul’s Study in Korea page</a>.</p>
+      <details class="study-credits"><summary>University logo credits</summary>
+        <ul><li><a href="https://commons.wikimedia.org/wiki/File:Seoul_national_university_logotype.svg">Seoul National University</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Korea_University_logotype_%28English_version%29.svg">Korea University</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Yonsei_University_logotype%28ko%29.png">Yonsei University</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Pusan_national_university_logotype.svg">Pusan National University</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Logo_of_Chung-Ang_University.svg">Chung-Ang University</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Sungkyunkwan_University_-_logotype_%28ko%2Ben%29.svg">Sungkyunkwan University</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Sogang_University_-_logotype_%28en%29.svg">Sogang University</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Kyung_Hee_University_Logo.svg">Kyung Hee University</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Hongik_University.svg">Hongik University</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Catholic_University_of_Korea_logo.svg">The Catholic University of Korea</a></li></ul>
+      </details>
+    </section>
+    <section id="student-community" class="study-community">
+      <div class="study-wrap study-section">
+        <p class="study-kicker">Sri Lankan Students Association · Korea</p>
+        <h2>Meet your student community</h2>
+        <p>Sri Lankan students in Korea began organising in 2010 and formally established SLSA-Korea in 2011 with embassy support. The association brings students together and supports academic life and activities outside class.</p>
+        <p>The Sri Lankan Ambassador to Korea serves as the association’s adviser under Article IV 2.7 of its constitution. The embassy and association meet regularly. The embassy helps students build academic and career connections with professional groups and institutions, shares scholarship, fellowship and internship opportunities, and supports cultural events including the annual Sinhala and Tamil New Year celebration.</p>
+        <p>Members meet at the embassy for the Annual General Meeting to elect a president, vice president, secretary, vice secretary, treasurer, five executive committee members and two regional representatives.</p>
+        <div class="study-actions">
+          <a class="study-button study-button-primary" href="membership.html">Join SLSA</a>
+          <a class="study-button study-button-secondary" href="https://web.facebook.com/slsakorea">SLSA on Facebook</a>
+          <a class="study-button study-button-secondary" href="mailto:slsa_korea@hotmail.com">Email SLSA</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-400 py-16 border-t border-navy-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-12 border-b border-slate-800">
+        <div class="space-y-4">
+          <img src="assets/brand/SLSA.png" alt="SLSA-Korea Logo" class="h-12 w-auto bg-white p-1 rounded-md">
+          <p class="text-xs text-slate-400 leading-relaxed" data-i18n="footerCol1Text">Connecting and supporting Sri Lankan students across the Republic of Korea.</p>
+        </div>
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider" data-i18n="footerCol2Title">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html" class="hover:text-gold-400 transition-colors" data-i18n="navHome">Home</a></li>
+            <li><a href="about.html" class="hover:text-gold-400 transition-colors" data-i18n="navAbout">About Us</a></li>
+            <li><a href="events.html" class="hover:text-gold-400 transition-colors" data-i18n="navEvents">Events</a></li>
+            <li><a href="membership.html" class="hover:text-gold-400 transition-colors" data-i18n="navMembership">Membership</a></li>
+            <li><a href="study-in-korea.html" class="hover:text-gold-400 transition-colors" data-i18n="navStudy">Study in Korea</a></li>
+            <li><a href="achievements.html" class="hover:text-gold-400 transition-colors" data-i18n="navAchievements">Achievements</a></li>
+            <li><a href="gallery.html" class="hover:text-gold-400 transition-colors" data-i18n="navGallery">Gallery</a></li>
+            <li><a href="contact.html" class="hover:text-gold-400 transition-colors" data-i18n="navContact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider" data-i18n="footerCol3Title">Connect</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://web.facebook.com/slsakorea" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">Facebook</a></li>
+            <li><a href="https://www.instagram.com/slsa_korea/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">Instagram</a></li>
+            <li><a href="https://www.linkedin.com/company/slsa-korea/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">LinkedIn</a></li>
+            <li><a href="https://www.tiktok.com/@slsakorea" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">TikTok</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider" data-i18n="footerCol4Title">Institutional Partner</h4>
+          <p class="text-xs text-slate-300 font-semibold" data-i18n="footerEmbassyName">Embassy of Sri Lanka, Seoul, Republic of Korea</p>
+          <a href="https://www.emb-seoul.gov.lk/en" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-gold-400 hover:text-gold-300 font-medium">
+            <span>www.emb-seoul.gov.lk</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p data-i18n="footerCopyright">© 2026 Sri Lankan Students Association - Korea (SLSA-Korea). All rights reserved.</p>
+        <p data-i18n="footerTagline">Built to connect, support and represent Sri Lankan students in Korea.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" class="fixed bottom-6 right-6 p-3 rounded-full bg-navy-900 text-white shadow-lg hover:bg-navy-800 transition-all hidden z-40 focus:outline-none" aria-label="Back to top">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+  </button>
+
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
