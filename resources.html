@@ -21,8 +21,8 @@
     }
   </script>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/resources.css">
-  <script src="js/resources.js" defer></script>
+  <link rel="stylesheet" href="css/resources.css?v=page-curl">
+  <script src="js/resources.js?v=page-curl" defer></script>
 </head>
 <body class="bg-white text-slate-800 flex flex-col min-h-screen">
 
@@ -114,7 +114,10 @@
           <div class="report-actions">
             <a class="report-primary" href="V_10.pdf" data-open-report>Read flipbook <span aria-hidden="true">→</span></a>
             <a class="report-download" href="V_10.pdf" download="SLSA-Korea-2026-AGM-Report.pdf">Download PDF</a>
+            <button class="report-download" type="button" id="report-share" hidden>Copy flipbook link</button>
           </div>
+          <p id="report-share-status" role="status"></p>
+          <label id="report-share-fallback" hidden>Flipbook link <input type="url" readonly></label>
         </div>
       </article>
     </section>
@@ -135,6 +138,7 @@
             <div class="reader-sheet" aria-hidden="true" hidden>
               <img class="reader-face reader-front" alt="">
               <img class="reader-face reader-back" alt="">
+              <span class="reader-fold"></span>
             </div>
           </div>
         </div>

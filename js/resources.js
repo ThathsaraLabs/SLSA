@@ -2,6 +2,11 @@
   const dialog = document.querySelector(".report-dialog");
   if (typeof dialog.showModal !== "function") return;
 
+  const reportHash = "#agm-report";
+  const share = document.querySelector("#report-share");
+  const shareStatus = document.querySelector("#report-share-status");
+  const shareFallback = document.querySelector("#report-share-fallback");
+  const shareInput = shareFallback.querySelector("input");
   const pageCount = 43;
   const narrow = matchMedia("(max-width: 44rem)");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -11,6 +16,7 @@
   const sheet = dialog.querySelector(".reader-sheet");
   const front = dialog.querySelector(".reader-front");
   const back = dialog.querySelector(".reader-back");
+  const fold = dialog.querySelector(".reader-fold");
   const previous = dialog.querySelector("#reader-prev");
   const next = dialog.querySelector("#reader-next");
   const status = dialog.querySelector("#reader-status");
@@ -70,8 +76,29 @@
   function resetTurn() {
     const turn = activeTurn;
     activeTurn = null;
-    turn?.animation?.cancel();
+    for (const animation of turn?.animations ?? []) animation.cancel();
     sheet.hidden = true;
+  }
+
+  function animateCurl(forward) {
+    // Each pair locates the crease at the top and bottom of the sheet.
+    const crease = [[100, 100], [99, 88], [84, 64], [62, 38], [35, 14], [12, 2], [0, 0]];
+    const faceFrames = crease.map(([top, bottom]) => ({
+      clipPath: `polygon(0 0, ${top}% 0, ${bottom}% 100%, 0 100%)`
+    }));
+    const foldFrames = crease.map(([top, bottom], index) => {
+      const width = [0, 10, 16, 15, 12, 6, 0][index];
+      const topEdge = Math.min(100, top + width / 2);
+      const bottomEdge = Math.min(100, bottom + width);
+      return { clipPath: `polygon(${top}% 0, ${topEdge}% 0, ${bottomEdge}% 100%, ${bottom}% 100%)` };
+    });
+    const options = {
+      duration: 520,
+      easing: "cubic-bezier(.3,.05,.25,1)",
+      direction: forward ? "normal" : "reverse",
+      fill: "both"
+    };
+    return [front.animate(faceFrames, options), fold.animate(foldFrames, options)];
   }
 
   async function turnPage(direction) {
@@ -89,8 +116,7 @@
     const [newLeft, newRight] = spread(destination);
     const forward = direction > 0;
     const single = narrow.matches;
-    // On phones the sheet turns around the same spine in either direction.
-    // A backward turn brings the preceding page down over the current one.
+    // A backward curl reveals the preceding page over the current one.
     const frontPage = single && !forward ? newRight : forward ? oldRight : oldLeft;
     const backPage = single ? null : forward ? newLeft : newRight;
     await Promise.all([frontPage, backPage, newLeft, newRight].filter(index => index !== null).map(loadPage));
@@ -102,16 +128,13 @@
     paint(back, backPage);
     sheet.dataset.direction = forward ? "next" : "prev";
     sheet.hidden = false;
-    const edge = "rotateY(-94deg)";
-    const flat = "rotateY(0deg)";
     const folded = forward ? "rotateY(-180deg)" : "rotateY(180deg)";
-    const poses = single ? (forward ? [flat, edge] : [edge, flat]) : [flat, folded];
-    turn.animation = sheet.animate(
-      poses.map(transform => ({ transform })),
-      { duration: single ? 540 : 650, easing: "cubic-bezier(.35,.05,.2,1)", fill: "forwards" }
-    );
+    turn.animations = single ? animateCurl(forward) : [sheet.animate(
+      [{ transform: "rotateY(0deg)" }, { transform: folded }],
+      { duration: 650, easing: "cubic-bezier(.35,.05,.2,1)", fill: "forwards" }
+    )];
     try {
-      await turn.animation.finished;
+      await Promise.all(turn.animations.map(animation => animation.finished));
     } catch {
       return;
     }
@@ -121,18 +144,47 @@
     render();
   }
 
+  function syncReportLink() {
+    if (location.hash === reportHash && !dialog.open) {
+      dialog.showModal();
+      render();
+    } else if (location.hash !== reportHash && dialog.open) {
+      dialog.close();
+    }
+  }
+
+  if (location.protocol === "https:" || location.protocol === "http:") {
+    share.hidden = false;
+    share.addEventListener("click", async () => {
+      const url = new URL(reportHash, location.href).href;
+      try {
+        await navigator.clipboard.writeText(url);
+        shareFallback.hidden = true;
+        shareStatus.textContent = "Flipbook link copied.";
+      } catch {
+        shareFallback.hidden = false;
+        shareInput.value = url;
+        shareInput.focus();
+        shareInput.select();
+        shareStatus.textContent = "Copy the link below to share the flipbook.";
+      }
+    });
+  }
+
   for (const opener of document.querySelectorAll("[data-open-report]")) {
     opener.addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       trigger = opener;
-      dialog.showModal();
-      render();
+      history.replaceState(null, "", reportHash);
+      syncReportLink();
     });
   }
   dialog.addEventListener("close", () => {
     resetTurn();
+    if (location.hash === reportHash) history.replaceState(null, "", location.pathname + location.search);
     trigger?.focus();
+    trigger = null;
   });
   dialog.addEventListener("click", event => {
     if (event.target === dialog) dialog.close();
@@ -154,6 +206,8 @@
     touchStart = undefined;
     if (Math.abs(distance) >= 45) turnPage(distance < 0 ? 1 : -1);
   });
+  window.addEventListener("hashchange", syncReportLink);
+  syncReportLink();
   narrow.addEventListener("change", () => {
     resetTurn();
     if (!narrow.matches && page > 0 && page % 2 === 0) page -= 1;
