@@ -43,8 +43,18 @@ html:has(.report-dialog[open]) { overflow: hidden; }
 .reader-sheet[data-direction="prev"] { left: 0; transform-origin: right center; }
 .reader-face { inset: 0; width: 100%; backface-visibility: hidden; }
 .reader-back { transform: rotateY(180deg); }
-.reader-book[data-single] { --ratio: .7071; }
-.reader-book[data-single] .reader-page, .reader-book[data-single] .reader-sheet { width: 100%; transform-origin: center; }
+.reader-book[data-single] { --ratio: .7071; perspective: 950px; perspective-origin: 0 50%; }
+.reader-book[data-single] :is(.reader-page, .reader-sheet) { width: 100%; }
+.reader-book[data-single] .reader-sheet { left: 0; transform-origin: left center; }
+.reader-book[data-single] .reader-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #101e3930, transparent 12%, transparent 80%, #101e3938);
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+.reader-book[data-single] .reader-back[hidden] { display: none; }
 .reader-controls output { text-align: center; font-size: .85rem; }
 @media (max-width: 36rem) {
   .report-card { grid-template-columns: 1fr; }

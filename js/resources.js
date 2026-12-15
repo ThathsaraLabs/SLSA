@@ -89,23 +89,26 @@
     const [newLeft, newRight] = spread(destination);
     const forward = direction > 0;
     const single = narrow.matches;
-    const frontPage = single || forward ? oldRight : oldLeft;
-    const backPage = single || !forward ? newRight : newLeft;
+    // On phones the sheet turns around the same spine in either direction.
+    // A backward turn brings the preceding page down over the current one.
+    const frontPage = single && !forward ? newRight : forward ? oldRight : oldLeft;
+    const backPage = single ? null : forward ? newLeft : newRight;
     await Promise.all([frontPage, backPage, newLeft, newRight].filter(index => index !== null).map(loadPage));
     if (activeTurn !== turn) return;
 
-    if (single || forward) {
-      paint(right, newRight);
-    } else {
-      paint(left, newLeft);
-    }
+    if (forward) paint(right, newRight);
+    else if (!single) paint(left, newLeft);
     paint(front, frontPage);
     paint(back, backPage);
     sheet.dataset.direction = forward ? "next" : "prev";
     sheet.hidden = false;
+    const edge = "rotateY(-94deg)";
+    const flat = "rotateY(0deg)";
+    const folded = forward ? "rotateY(-180deg)" : "rotateY(180deg)";
+    const poses = single ? (forward ? [flat, edge] : [edge, flat]) : [flat, folded];
     turn.animation = sheet.animate(
-      [{ transform: "rotateY(0deg)" }, { transform: `rotateY(${forward ? -180 : 180}deg)` }],
-      { duration: single ? 420 : 650, easing: "cubic-bezier(.35,.05,.2,1)", fill: "forwards" }
+      poses.map(transform => ({ transform })),
+      { duration: single ? 540 : 650, easing: "cubic-bezier(.35,.05,.2,1)", fill: "forwards" }
     );
     try {
       await turn.animation.finished;
