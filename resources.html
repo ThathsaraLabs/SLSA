@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources | SLSA-Korea</title>
+  <meta name="description" content="Browse SLSA-Korea publications and read the 2026 AGM Report.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 800: '#162C54', 900: '#0E2040', 950: '#09152B' },
+            royal: { 600: '#1D2088' },
+            gold: { 400: '#F5D352', 500: '#F3C71F', 600: '#DDAE10' }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/resources.css">
+  <script src="js/resources.js" defer></script>
+</head>
+<body class="bg-white text-slate-800 flex flex-col min-h-screen">
+
+  <a class="resources-skip" href="#resource-content">Skip to resources</a>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 transition-all duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <img src="assets/brand/SLSA.png" alt="SLSA-Korea Logo" class="h-14 w-auto object-contain">
+        <div class="flex items-center gap-1.5 bg-slate-100/90 px-2.5 py-1.5 rounded-xl border border-slate-200 shadow-2xs" title="Sri Lanka 🇱🇰 & South Korea 模 Partnership">
+          <img src="assets/brand/SriLanka.png" alt="Sri Lanka Flag" class="h-4 w-auto rounded-xs object-contain">
+          <span class="text-xs text-slate-300 font-bold">•</span>
+          <img src="assets/brand/Korea.webp" alt="South Korea Flag" class="h-4 w-auto rounded-xs object-contain">
+        </div>
+      </a>
+      <nav class="hidden xl:flex items-center gap-4 text-sm font-semibold text-slate-700">
+        <a href="index.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navHome">Home</a>
+        <a href="about.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navAbout">About Us</a>
+        <a href="events.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navEvents">Events</a>
+        <a href="membership.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navMembership">Membership</a>
+        <a href="study-in-korea.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navStudy">Study in Korea</a>
+        <a href="resources.html" class="nav-link hover:text-navy-900 transition-colors py-2" aria-current="page" data-i18n="navResources">Resources</a>
+        <a href="achievements.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navAchievements">Achievements</a>
+        <a href="gallery.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navGallery">Gallery</a>
+        <a href="contact.html" class="nav-link hover:text-navy-900 transition-colors py-2" data-i18n="navContact">Contact Us</a>
+      </nav>
+      <div class="hidden xl:flex items-center gap-4">
+        <div class="flex items-center text-xs font-bold bg-slate-100 p-1 rounded-lg border border-slate-200">
+          <button class="lang-select-btn px-2.5 py-1 rounded-md transition-all text-navy-900 font-bold" data-lang="en">EN</button>
+          <span class="text-slate-300">|</span>
+          <button class="lang-select-btn px-2.5 py-1 rounded-md transition-all text-slate-500" data-lang="ko">한국어</button>
+        </div>
+        <a href="membership.html" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-sm transition-all" data-i18n="btnJoin">Join SLSA</a>
+      </div>
+      <div class="flex xl:hidden items-center gap-3">
+        <div class="flex items-center text-xs font-bold bg-slate-100 p-1 rounded-lg border border-slate-200">
+          <button class="lang-select-btn px-2 py-0.5 rounded text-navy-900 font-bold" data-lang="en">EN</button>
+          <span class="text-slate-300">|</span>
+          <button class="lang-select-btn px-2 py-0.5 rounded text-slate-500" data-lang="ko">한</button>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobile-menu-backdrop" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden"></div>
+  <div id="mobile-menu-drawer" class="mobile-menu-drawer closed overflow-y-auto fixed top-0 right-0 w-80 max-w-[85vw] h-full bg-white z-50 shadow-2xl flex flex-col justify-between p-6">
+    <div>
+      <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-100">
+        <span class="text-sm font-bold text-slate-900" data-i18n="menuTitle">Navigation Menu</span>
+        <button id="mobile-menu-close" class="p-2 text-slate-500 hover:text-slate-900"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+      <nav class="flex flex-col gap-4 text-base font-semibold text-slate-800">
+        <a href="index.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navHome">Home</a>
+        <a href="about.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navAbout">About Us</a>
+        <a href="events.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navEvents">Events</a>
+        <a href="membership.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navMembership">Membership</a>
+        <a href="study-in-korea.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navStudy">Study in Korea</a>
+        <a href="resources.html" class="nav-link py-2 border-b border-slate-50" aria-current="page" data-i18n="navResources">Resources</a>
+        <a href="achievements.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navAchievements">Achievements</a>
+        <a href="gallery.html" class="nav-link py-2 border-b border-slate-50" data-i18n="navGallery">Gallery</a>
+        <a href="contact.html" class="nav-link py-2" data-i18n="navContact">Contact Us</a>
+      </nav>
+    </div>
+    <div class="pt-6 border-t border-slate-100">
+      <a href="membership.html" class="block w-full py-3 text-center rounded-xl bg-navy-900 text-white font-bold text-sm shadow-md" data-i18n="btnJoin">Join SLSA</a>
+    </div>
+  </div>
+
+
+    <main id="resource-content" tabindex="-1" class="resources flex-grow" lang="en">
+    <section class="resources-hero">
+      <div class="resources-wrap">
+        <h1>Resources</h1>
+        <p>Reports and publications from the Sri Lankan Students Association in Korea.</p>
+      </div>
+    </section>
+    <section class="resources-wrap resources-library" aria-labelledby="agm-heading">
+      <article class="report-card">
+        <a class="report-cover" href="V_10.pdf" data-open-report aria-label="Read the 2026 AGM Report">
+          <img src="assets/agm-2026/01.webp" width="1026" height="1450" alt="">
+        </a>
+        <div class="report-copy">
+          <p class="report-type">Annual report <span aria-hidden="true">·</span> 43 pages</p>
+          <h2 id="agm-heading">2026 AGM Report</h2>
+          <p>Review the association’s student engagement, cultural programmes and volunteering in 2026.</p>
+          <div class="report-actions">
+            <a class="report-primary" href="V_10.pdf" data-open-report>Read flipbook <span aria-hidden="true">→</span></a>
+            <a class="report-download" href="V_10.pdf" download="SLSA-Korea-2026-AGM-Report.pdf">Download PDF</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <dialog class="report-dialog" aria-labelledby="report-reader-title">
+      <div class="reader">
+        <header class="reader-header">
+          <h2 id="report-reader-title">2026 AGM Report</h2>
+          <div class="reader-header-actions">
+            <a href="V_10.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a>
+            <form method="dialog"><button type="submit" aria-label="Close report" autofocus>×</button></form>
+          </div>
+        </header>
+        <div class="reader-stage">
+          <div class="reader-book" aria-label="Report pages">
+            <img class="reader-page reader-left" alt="">
+            <img class="reader-page reader-right" alt="">
+            <div class="reader-sheet" aria-hidden="true" hidden>
+              <img class="reader-face reader-front" alt="">
+              <img class="reader-face reader-back" alt="">
+            </div>
+          </div>
+        </div>
+        <div class="reader-controls">
+          <button type="button" id="reader-prev" aria-label="Previous page"><span aria-hidden="true">←</span> Previous</button>
+          <output id="reader-status" aria-live="polite"></output>
+          <button type="button" id="reader-next" aria-label="Next page">Next <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-400 py-16 border-t border-navy-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-12 border-b border-slate-800">
+        <div class="space-y-4">
+          <img src="assets/brand/SLSA.png" alt="SLSA-Korea Logo" class="h-12 w-auto bg-white p-1 rounded-md">
+          <p class="text-xs text-slate-400 leading-relaxed" data-i18n="footerCol1Text">Connecting and supporting Sri Lankan students across the Republic of Korea.</p>
+        </div>
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider" data-i18n="footerCol2Title">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html" class="hover:text-gold-400 transition-colors" data-i18n="navHome">Home</a></li>
+            <li><a href="about.html" class="hover:text-gold-400 transition-colors" data-i18n="navAbout">About Us</a></li>
+            <li><a href="events.html" class="hover:text-gold-400 transition-colors" data-i18n="navEvents">Events</a></li>
+            <li><a href="membership.html" class="hover:text-gold-400 transition-colors" data-i18n="navMembership">Membership</a></li>
+            <li><a href="study-in-korea.html" class="hover:text-gold-400 transition-colors" data-i18n="navStudy">Study in Korea</a></li>
+            <li><a href="resources.html" class="hover:text-gold-400 transition-colors" data-i18n="navResources">Resources</a></li>
+            <li><a href="achievements.html" class="hover:text-gold-400 transition-colors" data-i18n="navAchievements">Achievements</a></li>
+            <li><a href="gallery.html" class="hover:text-gold-400 transition-colors" data-i18n="navGallery">Gallery</a></li>
+            <li><a href="contact.html" class="hover:text-gold-400 transition-colors" data-i18n="navContact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider" data-i18n="footerCol3Title">Connect</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://web.facebook.com/slsakorea" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">Facebook</a></li>
+            <li><a href="https://www.instagram.com/slsa_korea/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">Instagram</a></li>
+            <li><a href="https://www.linkedin.com/company/slsa-korea/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">LinkedIn</a></li>
+            <li><a href="https://www.tiktok.com/@slsakorea" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">TikTok</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider" data-i18n="footerCol4Title">Institutional Partner</h4>
+          <p class="text-xs text-slate-300 font-semibold" data-i18n="footerEmbassyName">Embassy of Sri Lanka, Seoul, Republic of Korea</p>
+          <a href="https://www.emb-seoul.gov.lk/en" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-gold-400 hover:text-gold-300 font-medium">
+            <span>www.emb-seoul.gov.lk</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p data-i18n="footerCopyright">© 2026 Sri Lankan Students Association - Korea (SLSA-Korea). All rights reserved.</p>
+        <p data-i18n="footerTagline">Built to connect, support and represent Sri Lankan students in Korea.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" class="fixed bottom-6 right-6 p-3 rounded-full bg-navy-900 text-white shadow-lg hover:bg-navy-800 transition-all hidden z-40 focus:outline-none" aria-label="Back to top">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+  </button>
+
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
