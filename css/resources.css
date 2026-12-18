@@ -59,6 +59,7 @@ html:has(.report-dialog[open]) { overflow: hidden; }
 }
 .reader-footer { background: #162742; }
 #reader-hint { padding: .5rem .75rem 0; text-align: center; color: #dbe5f6; font-size: .85rem; }
+#reader-hint[hidden] { display: block; visibility: hidden; }
 #reader-next:enabled { background: var(--gold); border-color: var(--gold); color: #101e39; padding-inline: .85rem; }
 #reader-next:enabled:hover { background: #ffe783; }
 .reader-controls {
