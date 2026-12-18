@@ -22,7 +22,8 @@
 .report-dialog::backdrop { background: #050b18cc; }
 html:has(.report-dialog[open]) { overflow: hidden; }
 .reader { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: min(94dvh, 70rem); }
-.reader-header, .reader-controls { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .65rem clamp(.6rem, 2vw, 1.5rem); background: #162742; }
+.reader-header, .reader-controls { align-items: center; gap: .6rem; padding: .65rem clamp(.6rem, 2vw, 1.5rem); background: #162742; }
+.reader-header { display: flex; justify-content: space-between; }
 .reader-header h2 { color: white; font-size: clamp(.9rem, 2.5vw, 1.15rem); font-weight: 800; line-height: 1.25; }
 .reader-header-actions { display: flex; align-items: center; gap: .65rem; }
 .reader-header .reader-download { padding: .5rem .6rem; border: 1px solid #99aac1; border-radius: .45rem; font-size: .8rem; font-weight: 700; white-space: nowrap; }
@@ -60,7 +61,24 @@ html:has(.report-dialog[open]) { overflow: hidden; }
 #reader-hint { padding: .5rem .75rem 0; text-align: center; color: #dbe5f6; font-size: .85rem; }
 #reader-next:enabled { background: var(--gold); border-color: var(--gold); color: #101e39; padding-inline: .85rem; }
 #reader-next:enabled:hover { background: #ffe783; }
-.reader-controls output { text-align: center; font-size: .85rem; }
+.reader-controls {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  grid-template-areas: "first prev status next";
+}
+#reader-first { grid-area: first; }
+#reader-prev { grid-area: prev; }
+#reader-next { grid-area: next; }
+.reader-controls output { grid-area: status; text-align: center; font-size: .85rem; }
+@media (max-width: 36rem) {
+  .reader-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "first status" "prev next";
+    gap: .45rem .6rem;
+  }
+  #reader-first { justify-self: start; }
+  .reader-controls output { justify-self: end; }
+}
 @media (max-width: 36rem) {
   .report-card { grid-template-columns: 1fr; }
   .report-cover { width: min(52%, 12rem); }

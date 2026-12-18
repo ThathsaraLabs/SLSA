@@ -17,6 +17,7 @@
   const front = dialog.querySelector(".reader-front");
   const back = dialog.querySelector(".reader-back");
   const fold = dialog.querySelector(".reader-fold");
+  const first = dialog.querySelector("#reader-first");
   const previous = dialog.querySelector("#reader-prev");
   const next = dialog.querySelector("#reader-next");
   const status = dialog.querySelector("#reader-status");
@@ -64,6 +65,7 @@
     paint(left, leftPage);
     paint(right, rightPage);
     hint.hidden = page !== 0;
+    first.disabled = page === 0;
     previous.disabled = target(-1) === page;
     next.disabled = target(1) === page;
     const label = leftPage !== null && rightPage !== null
@@ -191,6 +193,12 @@
   });
   dialog.addEventListener("click", event => {
     if (event.target === dialog) dialog.close();
+  });
+  first.addEventListener("click", () => {
+    resetTurn();
+    page = 0;
+    render();
+    next.focus({ preventScroll: true });
   });
   previous.addEventListener("click", () => turnPage(-1));
   next.addEventListener("click", () => turnPage(1));
