@@ -7,7 +7,7 @@
   const shareStatus = document.querySelector("#report-share-status");
   const shareFallback = document.querySelector("#report-share-fallback");
   const shareInput = shareFallback.querySelector("input");
-  const pageCount = 43;
+  const pageCount = 44;
   const narrow = matchMedia("(max-width: 44rem)");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const book = dialog.querySelector(".reader-book");
@@ -20,6 +20,7 @@
   const previous = dialog.querySelector("#reader-prev");
   const next = dialog.querySelector("#reader-next");
   const status = dialog.querySelector("#reader-status");
+  const hint = dialog.querySelector("#reader-hint");
   const images = new Map();
   let page = 0;
   let activeTurn = null;
@@ -27,7 +28,7 @@
   let touchStart;
 
   function pageUrl(index) {
-    return `assets/agm-2026/${String(index + 1).padStart(2, "0")}.webp`;
+    return `assets/agm-2026/${String(index + 1).padStart(2, "0")}.webp?v=12`;
   }
 
   function spread(index) {
@@ -44,7 +45,8 @@
 
   function target(direction) {
     const step = narrow.matches || page === 0 || (page === 1 && direction < 0) ? 1 : 2;
-    return Math.max(0, Math.min(narrow.matches ? pageCount - 1 : pageCount - 2, page + direction * step));
+    const lastSpread = pageCount % 2 === 0 ? pageCount - 1 : pageCount - 2;
+    return Math.max(0, Math.min(narrow.matches ? pageCount - 1 : lastSpread, page + direction * step));
   }
 
   function loadPage(index) {
@@ -61,6 +63,7 @@
     book.toggleAttribute("data-single", narrow.matches);
     paint(left, leftPage);
     paint(right, rightPage);
+    hint.hidden = page !== 0;
     previous.disabled = target(-1) === page;
     next.disabled = target(1) === page;
     const label = leftPage !== null && rightPage !== null

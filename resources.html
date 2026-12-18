@@ -21,8 +21,8 @@
     }
   </script>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/resources.css?v=page-curl">
-  <script src="js/resources.js?v=page-curl" defer></script>
+  <link rel="stylesheet" href="css/resources.css?v=agm-v12">
+  <script src="js/resources.js?v=agm-v12" defer></script>
 </head>
 <body class="bg-white text-slate-800 flex flex-col min-h-screen">
 
@@ -104,16 +104,16 @@
     </section>
     <section class="resources-wrap resources-library" aria-labelledby="agm-heading">
       <article class="report-card">
-        <a class="report-cover" href="V_10.pdf" data-open-report aria-label="Read the 2026 AGM Report">
-          <img src="assets/agm-2026/01.webp" width="1026" height="1450" alt="">
+        <a class="report-cover" href="V_12.pdf" data-open-report aria-label="Read the 2026 AGM Report">
+          <img src="assets/agm-2026/01.webp?v=12" width="1026" height="1450" alt="">
         </a>
         <div class="report-copy">
-          <p class="report-type">Annual report <span aria-hidden="true">·</span> 43 pages</p>
+          <p class="report-type">Annual report <span aria-hidden="true">·</span> 44 pages</p>
           <h2 id="agm-heading">2026 AGM Report</h2>
           <p>Review the association’s student engagement, cultural programmes and volunteering in 2026.</p>
           <div class="report-actions">
-            <a class="report-primary" href="V_10.pdf" data-open-report>Read flipbook <span aria-hidden="true">→</span></a>
-            <a class="report-download" href="V_10.pdf" download="SLSA-Korea-2026-AGM-Report.pdf">Download PDF</a>
+            <a class="report-primary" href="V_12.pdf" data-open-report>Read flipbook <span aria-hidden="true">→</span></a>
+            <a class="report-download" href="V_12.pdf" download="SLSA-Korea-2026-AGM-Report.pdf">Download PDF</a>
             <button class="report-download" type="button" id="report-share" hidden>Copy flipbook link</button>
           </div>
           <p id="report-share-status" role="status"></p>
@@ -127,7 +127,7 @@
         <header class="reader-header">
           <h2 id="report-reader-title">2026 AGM Report</h2>
           <div class="reader-header-actions">
-            <a href="V_10.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a>
+            <a class="reader-download" href="V_12.pdf" download="SLSA-Korea-2026-AGM-Report.pdf">Download PDF <span aria-hidden="true">↓</span></a>
             <form method="dialog"><button type="submit" aria-label="Close report" autofocus>×</button></form>
           </div>
         </header>
@@ -142,11 +142,14 @@
             </div>
           </div>
         </div>
-        <div class="reader-controls">
-          <button type="button" id="reader-prev" aria-label="Previous page"><span aria-hidden="true">←</span> Previous</button>
-          <output id="reader-status" aria-live="polite"></output>
-          <button type="button" id="reader-next" aria-label="Next page">Next <span aria-hidden="true">→</span></button>
-        </div>
+        <footer class="reader-footer">
+          <p id="reader-hint">Select <strong>Next page</strong> to start reading.</p>
+          <div class="reader-controls">
+            <button type="button" id="reader-prev" aria-label="Previous page"><span aria-hidden="true">←</span> Previous</button>
+            <output id="reader-status" aria-live="polite"></output>
+            <button type="button" id="reader-next" aria-label="Next page">Next page <span aria-hidden="true">→</span></button>
+          </div>
+        </footer>
       </div>
     </dialog>
   </main>

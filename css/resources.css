@@ -25,7 +25,8 @@ html:has(.report-dialog[open]) { overflow: hidden; }
 .reader-header, .reader-controls { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .65rem clamp(.6rem, 2vw, 1.5rem); background: #162742; }
 .reader-header h2 { color: white; font-size: clamp(.9rem, 2.5vw, 1.15rem); font-weight: 800; line-height: 1.25; }
 .reader-header-actions { display: flex; align-items: center; gap: .65rem; }
-.reader-header a { font-size: .85rem; white-space: nowrap; text-decoration: underline; text-underline-offset: .2em; }
+.reader-header .reader-download { padding: .5rem .6rem; border: 1px solid #99aac1; border-radius: .45rem; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+.reader-header .reader-download:hover { background: #38537b; }
 .reader button { min-height: 2.75rem; padding: .4rem .65rem; border: 1px solid #6e819f; border-radius: .45rem; font-size: .86rem; font-weight: 700; background: #213654; }
 .reader button:hover:enabled { background: #38537b; }
 .reader button:disabled { opacity: .48; cursor: default; }
@@ -55,6 +56,10 @@ html:has(.report-dialog[open]) { overflow: hidden; }
   background: linear-gradient(110deg, #f8fafc, #c5d0de);
   pointer-events: none;
 }
+.reader-footer { background: #162742; }
+#reader-hint { padding: .5rem .75rem 0; text-align: center; color: #dbe5f6; font-size: .85rem; }
+#reader-next:enabled { background: var(--gold); border-color: var(--gold); color: #101e39; padding-inline: .85rem; }
+#reader-next:enabled:hover { background: #ffe783; }
 .reader-controls output { text-align: center; font-size: .85rem; }
 @media (max-width: 36rem) {
   .report-card { grid-template-columns: 1fr; }
