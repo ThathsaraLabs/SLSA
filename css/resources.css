@@ -65,7 +65,7 @@ html:has(.report-dialog[open]) { overflow: hidden; }
 .reader-controls {
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr) auto;
-  grid-template-areas: "first prev status next";
+  grid-template-areas: "prev first status next";
 }
 #reader-first { grid-area: first; }
 #reader-prev { grid-area: prev; }
@@ -73,12 +73,21 @@ html:has(.report-dialog[open]) { overflow: hidden; }
 .reader-controls output { grid-area: status; text-align: center; font-size: .85rem; }
 @media (max-width: 36rem) {
   .reader-controls {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "first status" "prev next";
-    gap: .45rem .6rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: "prev first next";
+    gap: .45rem;
   }
-  #reader-first { justify-self: start; }
-  .reader-controls output { justify-self: end; }
+  .reader-controls button { min-width: 0; padding-inline: .3rem; white-space: nowrap; }
+  .reader-controls button span,
+  #reader-hint, #reader-hint[hidden] { display: none; }
+  .reader-controls output {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
 }
 @media (max-width: 36rem) {
   .report-card { grid-template-columns: 1fr; }
