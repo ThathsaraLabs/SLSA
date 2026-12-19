@@ -29,7 +29,7 @@
   let touchStart;
 
   function pageUrl(index) {
-    return `assets/agm-2026/${String(index + 1).padStart(2, "0")}.webp?v=12-0617e96b`;
+    return `assets/agm-2026/${String(index + 1).padStart(2, "0")}.webp?v=14-9de7950c`;
   }
 
   function spread(index) {
